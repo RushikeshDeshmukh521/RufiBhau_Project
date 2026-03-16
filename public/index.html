@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Car Mod Shop EMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full industrial-card p-8 glass">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold heading-font text-amber-500 mb-2">MOD SHOP</h1>
+            <p class="text-slate-400">Employee Management System</p>
+        </div>
+
+        <!-- Tab Switcher -->
+        <div class="flex mb-6 border-b border-slate-700">
+            <button id="loginTab"
+                class="flex-1 py-2 text-center border-b-2 border-amber-500 text-amber-500 font-semibold"
+                onclick="switchTab('login')">Login</button>
+            <button id="registerTab"
+                class="flex-1 py-2 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200"
+                onclick="switchTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Email Address</label>
+                <input type="email" id="loginEmail" class="w-full p-2.5 input-field rounded"
+                    placeholder="name@carmod.com" required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Password</label>
+                <input type="password" id="loginPassword" class="w-full p-2.5 input-field rounded"
+                    placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="w-full btn-primary py-2.5 rounded mt-4">Sign In</button>
+        </form>
+
+        <!-- Register Form (Hidden by default) -->
+        <form id="registerForm" class="space-y-4 hidden">
+            <div>
+                <label class="block text-sm font-medium mb-1">Full Name</label>
+                <input type="text" id="regName" class="w-full p-2.5 input-field rounded" placeholder="John Doe"
+                    required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Email Address</label>
+                <input type="email" id="regEmail" class="w-full p-2.5 input-field rounded" placeholder="name@carmod.com"
+                    required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Password</label>
+                <input type="password" id="regPassword" class="w-full p-2.5 input-field rounded" placeholder="••••••••"
+                    required>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Role</label>
+                <select id="regRole" class="w-full p-2.5 input-field rounded bg-slate-900">
+                    <option value="employee">Employee / Technician</option>
+                    <option value="admin">Administrator / Manager</option>
+                </select>
+            </div>
+            <button type="submit" class="w-full btn-primary py-2.5 rounded mt-4">Create Account</button>
+        </form>
+
+        <div id="authMessage" class="mt-4 text-center text-sm hidden"></div>
+
+        <div class="mt-6 text-center border-t border-slate-700/50 pt-4">
+            <a href="admin-login.html" class="text-sm text-slate-400 hover:text-amber-500 transition-colors">Are you an Admin? Login here &rarr;</a>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginTab.classList.add('border-amber-500', 'text-amber-500');
+                loginTab.classList.remove('border-transparent', 'text-slate-400');
+                registerTab.classList.remove('border-amber-500', 'text-amber-500');
+                registerTab.classList.add('border-transparent', 'text-slate-400');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                registerTab.classList.add('border-amber-500', 'text-amber-500');
+                registerTab.classList.remove('border-transparent', 'text-slate-400');
+                loginTab.classList.remove('border-amber-500', 'text-amber-500');
+                loginTab.classList.add('border-transparent', 'text-slate-400');
+            }
+        }
+    </script>
+</body>
+
+</html>

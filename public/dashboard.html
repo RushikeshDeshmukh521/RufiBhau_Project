@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Car Mod Shop EMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 industrial-card m-4 glass flex-shrink-0 flex flex-col">
+        <div class="p-6 text-center border-b border-slate-700">
+            <h1 class="text-xl font-bold heading-font text-amber-500">MOD SHOP</h1>
+            <p id="userNameDisplay" class="text-xs text-slate-400 mt-1">Technician</p>
+        </div>
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+            <div id="navLinks">
+                <!-- Links will be injected by JS based on role -->
+            </div>
+        </nav>
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()"
+                class="w-full flex items-center space-x-3 p-3 sidebar-link text-slate-400 hover:text-red-400">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-8">
+        <header class="flex justify-between items-center mb-8">
+            <h2 id="sectionTitle" class="text-2xl font-bold heading-font text-amber-500 capitalize">Dashboard Overview
+            </h2>
+            <div id="roleBadge"
+                class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full text-xs font-semibold uppercase tracking-wider border border-amber-500/30">
+                ...
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div id="contentArea" class="space-y-6">
+            <!-- Content will be injected by JS -->
+            <div class="flex items-center justify-center h-64">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
